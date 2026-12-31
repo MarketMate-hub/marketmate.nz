@@ -308,7 +308,7 @@ html{scroll-behavior:auto}
         <div class="spots" aria-label="Founding spots"><b id="spotsLeft">50 founding spots open</b><div class="spots-bar"><i id="spotsBar"></i></div><span>First 50 join free. No commission to start.</span></div>
         <div class="founder"><b>A quick word from me.</b> I am building MarketMate here in Pokeno because good local sellers deserve better than a messy inbox. If you join as a founding seller, you will deal with me directly while we get you set up. Thanks for backing something local from the start.</div>
       </div>
-      <form id="signupForm" novalidate>
+      <form id="signupForm" action="https://formsubmit.co/brendonzuze@gmail.com" method="POST">
         <h3>Founding seller signup</h3>
         <p class="sub">Takes about a minute. We reply personally, no spam.</p>
         <div class="two">
@@ -331,6 +331,10 @@ html{scroll-behavior:auto}
         </div>
         <div class="field"><label for="message">Anything we should know?</label><textarea id="message" name="message" placeholder="What you sell, where, and how people book you now"></textarea></div>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <input type="hidden" name="_subject" value="MarketMate founding seller signup">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://marketmate.nz/?signup=thanks#signup">
         <button class="btn btn-solid" type="submit" id="claimBtn">Claim my founding spot</button>
         <p class="form-note">Sends straight to Brendon, no email app needed. Prefer messages? <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">DM FOUNDING on Instagram @nzmarketmate</a> or <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">on Facebook</a></p>
         <p id="formMsg" role="status" aria-live="polite"></p>
@@ -362,29 +366,8 @@ html{scroll-behavior:auto}
   var left=Math.max(0,50-FOUNDING_CLAIMED); document.getElementById('spotsLeft').textContent=left+' of 50 founding spots open'; document.getElementById('spotsBar').style.width=(FOUNDING_CLAIMED/50*100)+'%';
   var form=document.getElementById('signupForm');
   var msg=document.getElementById('formMsg');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=document.getElementById('name').value.trim();
-    var business=document.getElementById('business').value.trim();
-    var category=document.getElementById('category').value;
-    var suburb=document.getElementById('suburb').value.trim();
-    var contact=document.getElementById('contact').value.trim();
-    var instagram=document.getElementById('instagram').value.trim();
-    var facebook=document.getElementById('facebook').value.trim();
-    var message=document.getElementById('message').value.trim();
-    if(!name||!category||!suburb||!contact){
-      msg.textContent='Please add your name, what you sell, your suburb and your best contact.';
-      return;
-    }
-    var subject='MarketMate founding seller: '+(business||name)+' ('+suburb+')';
-    var lines=['Hi, I want to claim a MarketMate founding seller spot.','','Name: '+name,'Business: '+(business||'Not given'),'Category: '+category,'Suburb: '+suburb,'Best contact: '+contact,'Facebook: '+(facebook||'Not given'),'Instagram: '+(instagram||'Not given'),'',message||'No extra message.'];
-    var btn=document.getElementById('claimBtn'); btn.disabled=true; btn.textContent='Sending...';
-    msg.textContent='Sending your founding seller signup...';
-    fetch('https://formsubmit.co/ajax/brendonzuze@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name,business:business||'Not given',category:category,suburb:suburb,contact:contact,facebook:facebook||'Not given',instagram:instagram||'Not given',message:message||'No extra message.',_subject:subject,_template:'table',_captcha:'false'})})
-    .then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
-    .then(function(){msg.innerHTML='<b>You are in the queue.</b> Thanks '+name+', Brendon will reply personally before launch. Want it faster? DM FOUNDING to <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:800">@nzmarketmate on Instagram</a> or <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:800">MarketMate on Facebook</a>.';form.reset();btn.textContent='Spot claimed';})
-    .catch(function(){btn.disabled=false;btn.textContent='Claim my founding spot';var mailto='mailto:brendonzuze@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));msg.innerHTML='That did not send. <a href="'+mailto+'" style="color:var(--teal-dark);font-weight:800">Tap here to email your details instead</a>, or DM FOUNDING to <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:800">@nzmarketmate on Instagram</a> or <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:800">MarketMate on Facebook</a>.';});
-  });
+  if(new URLSearchParams(location.search).get('signup')==='thanks'){msg.innerHTML='<b>You are in the queue.</b> Thanks, Brendon will reply personally before launch. Want it faster? DM FOUNDING on Instagram @nzmarketmate or MarketMate on Facebook.';}
+  form.addEventListener('submit',function(){var btn=document.getElementById('claimBtn');btn.disabled=true;btn.textContent='Sending...';msg.textContent='Sending your founding seller signup...';});
 })();
 </script>
 </body>
