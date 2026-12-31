@@ -308,7 +308,7 @@ html{scroll-behavior:auto}
         <div class="spots" aria-label="Founding spots"><b id="spotsLeft">50 founding spots open</b><div class="spots-bar"><i id="spotsBar"></i></div><span>First 50 join free. No commission to start.</span></div>
         <div class="founder"><b>A quick word from me.</b> I am building MarketMate here in Pokeno because good local sellers deserve better than a messy inbox. If you join as a founding seller, you will deal with me directly while we get you set up. Thanks for backing something local from the start.</div>
       </div>
-      <form id="signupForm" action="https://formsubmit.co/brendonzuze@gmail.com" method="POST">
+      <form id="signupForm">
         <h3>Founding seller signup</h3>
         <p class="sub">Takes about a minute. We reply personally, no spam.</p>
         <div class="two">
@@ -330,13 +330,9 @@ html{scroll-behavior:auto}
           <div class="field"><label for="instagram">Instagram handle (optional)</label><input id="instagram" name="instagram" type="text" placeholder="@yourbusiness"></div>
         </div>
         <div class="field"><label for="message">Anything we should know?</label><textarea id="message" name="message" placeholder="What you sell, where, and how people book you now"></textarea></div>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-        <input type="hidden" name="_subject" value="MarketMate founding seller signup">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://marketmate.nz/?signup=thanks#signup">
-        <button class="btn btn-solid" type="submit" id="claimBtn">Claim my founding spot</button>
-        <p class="form-note">Sends straight to Brendon, no email app needed. Prefer messages? <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">DM FOUNDING on Instagram @nzmarketmate</a> or <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">on Facebook</a></p>
+        <button class="btn btn-solid" type="submit" id="claimBtn">Email my founding spot claim</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn" href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">DM FOUNDING on Instagram</a><a class="btn" href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">Message on Facebook</a></div>
+        <p class="form-note">This opens your email app with everything filled in, just tap send. No email app? Message us instead: <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">DM FOUNDING on Instagram @nzmarketmate</a> or <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">on Facebook</a></p>
         <p id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -366,8 +362,10 @@ html{scroll-behavior:auto}
   var left=Math.max(0,50-FOUNDING_CLAIMED); document.getElementById('spotsLeft').textContent=left+' of 50 founding spots open'; document.getElementById('spotsBar').style.width=(FOUNDING_CLAIMED/50*100)+'%';
   var form=document.getElementById('signupForm');
   var msg=document.getElementById('formMsg');
-  if(new URLSearchParams(location.search).get('signup')==='thanks'){msg.innerHTML='<b>You are in the queue.</b> Thanks, Brendon will reply personally before launch. Want it faster? DM FOUNDING on Instagram @nzmarketmate or MarketMate on Facebook.';}
-  form.addEventListener('submit',function(){var btn=document.getElementById('claimBtn');btn.disabled=true;btn.textContent='Sending...';msg.textContent='Sending your founding seller signup...';});
+  form.addEventListener('submit',function(e){e.preventDefault();function v(id){return document.getElementById(id).value.trim()||'Not given';}
+    var body=['Name: '+v('name'),'Business: '+v('business'),'Category: '+v('category'),'Suburb: '+v('suburb'),'Best contact: '+v('contact'),'Facebook: '+v('facebook'),'Instagram: '+v('instagram'),'Notes: '+v('message'),'','Sent from marketmate.nz founding seller signup'].join('\n');
+    msg.innerHTML='<b>Nearly there.</b> Your email app should open with your details filled in. Tap send in your email app to claim your spot. If nothing opens, DM FOUNDING on Instagram @nzmarketmate or message MarketMate on Facebook.';
+    window.location.href='mailto:brendonzuze@gmail.com?subject='+encodeURIComponent('MarketMate founding seller signup - '+v('business'))+'&body='+encodeURIComponent(body);});
 })();
 </script>
 </body>
