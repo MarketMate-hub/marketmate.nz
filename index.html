@@ -165,6 +165,23 @@ html{scroll-behavior:auto}
 .btn,.cat{transition:none}
 .ledger{transform:none}
 }
+
+.photo-stack{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.photo-stack img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.photo-stack .tall{grid-row:span 2;min-height:380px}
+.photo-stack .small{min-height:184px}
+.booked-strip{grid-column:1/-1;background:#fff;color:var(--slate);border-radius:12px;padding:14px 18px;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.booked-strip span{color:var(--teal-dark)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.tile{position:relative;border-radius:18px;overflow:hidden;text-decoration:none;min-height:260px;display:flex;align-items:flex-end;color:#fff}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.tile:hover img{transform:scale(1.04)}
+.tile div{position:relative;padding:20px;background:linear-gradient(transparent,rgba(15,23,42,.88));width:100%}
+.tile h3{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.tile p{margin:4px 0 0;color:#E2E8F0;font-weight:600;font-size:.95rem}
+@media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}.tile{min-height:210px}.photo-stack .tall{min-height:300px}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:190px}}
+@media(prefers-reduced-motion:reduce){.tile img{transition:none}}
 </style>
 </head>
 <body>
@@ -190,7 +207,7 @@ html{scroll-behavior:auto}
         <div>
           <p class="eyebrow">Founding sellers · Launching January 2027</p>
           <h1>Pokeno, Papakura and South Auckland sellers: get booked without living in your <span class="accent">DMs.</span></h1>
-          <p class="lead">Bakers, barbers, beauty techs, car detailing, lawn care and cleaners. MarketMate puts your prices, reviews and bookings in one place, so neighbours nearby can book you properly. If you sell through messages right now, get set up before we open.</p>
+          <p class="lead">Bakers, barbers, beauty, detailing, lawns and cleaners. Prices, reviews and bookings in one place.</p>
           <div class="hero-cta">
             <a class="btn btn-solid" href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">DM FOUNDING on Instagram</a>
             <a class="btn btn-line" href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">Message us on Facebook</a>
@@ -198,15 +215,14 @@ html{scroll-behavior:auto}
           </div>
           <p class="hero-note">First 50 founding sellers join free. No commission to join, no lock in.</p>
         </div>
-        <div class="ledger" aria-label="Example of a booked day on MarketMate">
-          <div class="ledger-head"><b>Your Saturday, sorted</b><span>Booked</span></div>
-          <div class="ledger-row"><time>9:00</time><p>Birthday cake pickup<small>Papakura · paid direct</small></p><em>Confirmed</em></div>
-          <div class="ledger-row"><time>11:30</time><p>Full detail, inside and out<small>Takanini · 2 hours</small></p><em>Confirmed</em></div>
-          <div class="ledger-row"><time>2:00</time><p>Lawn mow and edges<small>Pokeno · fortnightly</small></p><em>Request</em></div>
-          <p class="ledger-foot">Prices clear before they book. Reviews in one place. No chasing messages at midnight.</p>
-        </div>
-      </div>
-      <div class="hero-meta">
+        <div class="photo-stack" aria-label="Local sellers at work">
+<img class="tall" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80&auto=format&fit=crop" alt="Barber giving a fresh cut">
+<img class="small" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=700&q=80&auto=format&fit=crop" alt="Home baker cake">
+<img class="small" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=80&auto=format&fit=crop" alt="Nails being done">
+<div class="booked-strip">Saturday, sorted <span>Booked properly</span></div>
+</div>
+</div>
+<div class="hero-meta">
         <div><b>50</b><span>founding spots, free to join</span></div>
         <div><b>Jan 2027</b><span>launching in South Auckland</span></div>
         <div><b>Pokeno to Papakura</b><span>and the suburbs in between</span></div>
@@ -219,13 +235,13 @@ html{scroll-behavior:auto}
       <div>
         <p class="kicker">Sound familiar?</p>
         <h2>Selling through DMs is hard work.</h2>
-        <p class="section-lead">You are good at what you do. The admin around it is the painful part. MarketMate is built to take that part off your plate.</p>
+        <p class="section-lead">Good at your trade. Tired of the admin.</p>
       </div>
       <ul class="pain">
-        <li><span>Missed messages costing you jobs<small>Slow replies while you are mid cut, mid bake or mid clean.</small></span></li>
-        <li><span>Every enquiry starts from scratch<small>No clear prices, so you answer the same questions all day.</small></span></li>
-        <li><span>Trust is hard to prove<small>Reviews scattered across comments, stories and screenshots.</small></span></li>
-        <li><span>Bookings live in your head<small>Chats, notes and memory, until two people turn up at once.</small></span></li>
+        <li><span>Missed messages, missed jobs</span></li>
+        <li><span>Same price questions, all day</span></li>
+        <li><span>Reviews scattered everywhere</span></li>
+        <li><span>Bookings in your head</span></li>
       </ul>
     </div>
   </section>
@@ -234,27 +250,18 @@ html{scroll-behavior:auto}
     <div class="wrap">
       <p class="kicker">Who we are launching with</p>
       <h2>Six trades. One local marketplace.</h2>
-      <p class="section-lead">We are starting with the services people around here already buy every week. If that is you, we want you in the first 50.</p>
-      <div class="cats">
-        <a class="cat" href="#claim"><span class="no">01</span><h3>Bakers and home food</h3><p>Cakes, platters and home cooking for birthdays, events and weekends.</p><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="cat" href="#claim"><span class="no">02</span><h3>Barbers</h3><p>Fades, cuts and grooming with clear prices and times people can book.</p><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="cat" href="#claim"><span class="no">03</span><h3>Beauty techs</h3><p>Nails, lashes, brows and beauty services from home or a small studio.</p><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="cat" href="#claim"><span class="no">04</span><h3>Car detailing</h3><p>Interior cleans, full details and regulars who want it done properly.</p><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="cat" href="#claim"><span class="no">05</span><h3>Lawn care</h3><p>Mowing, edges and tidy ups, sorted each fortnight without reminders.</p><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="cat" href="#claim"><span class="no">06</span><h3>Cleaners</h3><p>Regular home cleans, deep cleans and move out cleans, no back and forth.</p><span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
+      <p class="section-lead">Tap yours. Join the first 50.</p>
+      <div class="tiles"><a class="tile" href="#claim"><img loading="lazy" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&q=80&auto=format&fit=crop" alt="Home baker cake"><div><h3>Bakers and home food</h3><p>Cakes, platters, home cooking</p></div></a><a class="tile" href="#claim"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80&auto=format&fit=crop" alt="Barber at work"><div><h3>Barbers</h3><p>Fades and cuts, booked in</p></div></a><a class="tile" href="#claim"><img loading="lazy" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80&auto=format&fit=crop" alt="Nails being done"><div><h3>Beauty techs</h3><p>Nails, lashes, brows</p></div></a><a class="tile" href="#claim"><img loading="lazy" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80&auto=format&fit=crop" alt="Car being detailed"><div><h3>Car detailing</h3><p>Inside, out, done properly</p></div></a><a class="tile" href="#claim"><img loading="lazy" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=800&q=80&auto=format&fit=crop" alt="Fresh lawn and garden"><div><h3>Lawn care</h3><p>Mowing, edges, tidy ups</p></div></a><a class="tile" href="#claim"><img loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80&auto=format&fit=crop" alt="Home cleaning"><div><h3>Cleaners</h3><p>Regular, deep, move out</p></div></a></div></div></section>
 
   <section class="how" id="how">
     <div class="wrap">
       <p class="kicker">How it works</p>
       <h2>Get booked properly.</h2>
-      <p class="section-lead">Simple on purpose. Your customers should not need a tutorial to book you.</p>
+      
       <div class="steps">
-        <article class="step"><div class="num">1</div><h3>Find a local seller</h3><p>Neighbours search by service and suburb, and find sellers near them in Pokeno, Papakura and South Auckland.</p></article>
-        <article class="step"><div class="num">2</div><h3>See prices and reviews</h3><p>Clear services, clear prices and reviews from real bookings. No guessing, no awkward price chats.</p></article>
-        <article class="step"><div class="num">3</div><h3>Book in one place</h3><p>They pick a time and send a booking request. You accept or decline, and everything stays in one thread.</p></article>
+        <article class="step"><div class="num">1</div><h3>Find a local seller</h3><p>By service and suburb, near them.</p></article>
+        <article class="step"><div class="num">2</div><h3>See prices and reviews</h3><p>Clear prices. Real reviews.</p></article>
+        <article class="step"><div class="num">3</div><h3>Book in one place</h3><p>Pick a time. You accept or decline.</p></article>
       </div>
     </div>
   </section>
@@ -263,7 +270,7 @@ html{scroll-behavior:auto}
     <div class="wrap">
       <p class="kicker">Founding sellers</p>
       <h2>Be one of the first 50.</h2>
-      <p class="section-lead">We are recruiting founding sellers now so the marketplace opens in January 2027 with real local businesses ready to book.</p>
+      <p class="section-lead">Recruiting now for January 2027.</p>
       <div class="founding-grid">
         <div class="big">50<small>founding sellers join free, set up first, ready from day one.</small></div>
         <div>
@@ -272,12 +279,12 @@ html{scroll-behavior:auto}
             <li>Help getting your profile set up properly</li>
             <li>Your services, prices and photos in one place</li>
             <li>Reviews that build trust with new customers</li>
-            <li>A say in what we build next, while it is still early</li>
+            
           </ul>
           <div class="founding-cta">
             <a class="btn btn-solid" href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">DM FOUNDING on Instagram</a>
             <a class="btn btn-line" href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">DM FOUNDING on Facebook</a>
-            <p>New year, new level. No Instagram? Facebook is fine too. Or use the form below.</p>
+            <p>No Instagram? Facebook is fine.</p>
           </div>
         </div>
       </div>
@@ -289,24 +296,20 @@ html{scroll-behavior:auto}
       <p class="kicker">Questions</p>
       <h2>Before you ask.</h2>
       <div class="faq">
-        <details><summary>What does it cost to join?</summary><p>Founding sellers join free. We are focused on getting the first 50 local sellers set up well before launch. If pricing ever changes later, founding sellers will hear it from us first, clearly and in advance.</p></details>
-        <details><summary>When does MarketMate launch?</summary><p>January 2027, starting in Pokeno, Papakura and South Auckland. Founding sellers are being recruited now so profiles are ready before we open to customers.</p></details>
-        <details><summary>Who is it for?</summary><p>Bakers and home food sellers, barbers, beauty techs, car detailers, lawn care crews and cleaners. If you sell a local service through Facebook or Instagram messages, you are exactly who we built this for.</p></details>
-        <details><summary>How do bookings and payment work?</summary><p>Customers find you, see your prices and reviews, then send a booking request with a date and time. You accept or decline. To start, customers pay you directly the way they do now. We are keeping it simple first and adding more later.</p></details>
-        <details><summary>I already get work through Facebook or Instagram. Why join?</summary><p>Keep your Facebook and Instagram. You do not need both to join. MarketMate gives you a proper profile with prices, reviews and bookings in one place, and helps nearby customers who do not follow you yet find you. It sits alongside what you already do.</p></details>
-        <details><summary>How do I claim a founding spot?</summary><p>Fastest way is to DM the word FOUNDING to <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">@nzmarketmate on Instagram</a> or message <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">MarketMate on Facebook</a>. You can also fill in the form below and we will get back to you.</p></details>
-      </div>
-    </div>
-  </section>
+<details><summary>What does it cost?</summary><p>First 50 join free. No commission to start.</p></details>
+<details><summary>When does it launch?</summary><p>January 2027, Pokeno, Papakura and South Auckland.</p></details>
+<details><summary>How do bookings work?</summary><p>Customers request a time. You accept or decline. They pay you directly to start.</p></details>
+<details><summary>Only have Facebook?</summary><p>Fine. You do not need Instagram. Message MarketMate on Facebook or use the form.</p></details>
+</div></div></section>
 
   <section class="signup" id="claim">
     <div class="wrap signup-grid">
       <div>
         <p class="kicker">Claim your spot</p>
         <h2>Join the first 50.</h2>
-        <p class="section-lead">Tell us who you are and what you sell. We will be in touch before launch to help you get set up. Prefer messages? DM FOUNDING to <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:800">@nzmarketmate on Instagram</a> or <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:800">MarketMate on Facebook</a>. Only have Facebook? That is fine, you do not need Instagram to join.</p>
+        <p class="section-lead">One minute. We reply personally. DM FOUNDING on Instagram or Facebook if you prefer.</p>
         <div class="spots" aria-label="Founding spots"><b id="spotsLeft">50 founding spots open</b><div class="spots-bar"><i id="spotsBar"></i></div><span>First 50 join free. No commission to start.</span></div>
-        <div class="founder"><b>A quick word from me.</b> I am building MarketMate here in Pokeno because good local sellers deserve better than a messy inbox. If you join as a founding seller, you will deal with me directly while we get you set up. Thanks for backing something local from the start.</div>
+        <div class="founder"><b>Built in Pokeno.</b> You deal with me directly while we set you up. Brendon</div>
       </div>
       <form id="signupForm">
         <h3>Founding seller signup</h3>
