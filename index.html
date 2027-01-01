@@ -349,6 +349,7 @@ html{scroll-behavior:auto}
       <a href="https://instagram.com/nzmarketmate" target="_blank" rel="noopener">Instagram @nzmarketmate</a>
       <a href="https://facebook.com/nzmarketmate" target="_blank" rel="noopener">Facebook MarketMate</a>
       <a href="#claim">Claim your spot</a>
+      <a href="mailto:nzmarketmate@gmail.com">nzmarketmate@gmail.com</a>
       <a href="mailto:hello@marketmate.nz">hello@marketmate.nz</a>
     </div>
     <p class="footer-small">Pokeno · Papakura · Manurewa · Takanini · Pukekohe · South Auckland</p>
@@ -369,7 +370,7 @@ html{scroll-behavior:auto}
   form.addEventListener('submit',function(e){e.preventDefault();function v(id){return document.getElementById(id).value.trim()||'Not given';}
     var body=['Name: '+v('name'),'Business: '+v('business'),'Category: '+v('category'),'Suburb: '+v('suburb'),'Best contact: '+v('contact'),'Facebook: '+v('facebook'),'Instagram: '+v('instagram'),'Notes: '+v('message'),'','Sent from marketmate.nz founding seller signup'].join('\n');
     msg.innerHTML='<b>Nearly there.</b> Your email app should open with your details filled in. Tap send in your email app to claim your spot. If nothing opens, DM FOUNDING on Instagram @nzmarketmate or message MarketMate on Facebook.';
-    window.location.href='mailto:hello@marketmate.nz?subject='+encodeURIComponent('MarketMate founding seller signup - '+v('business'))+'&body='+encodeURIComponent(body);});
+    window.location.href='mailto:nzmarketmate@gmail.com?subject='+encodeURIComponent('MarketMate founding seller signup - '+v('business'))+'&body='+encodeURIComponent(body);});
 })();
 </script>
 </body>
